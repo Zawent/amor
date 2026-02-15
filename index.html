@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Para mi Amor en San Valentín</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Dancing+Script:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#ea2a33",
+                    "background-light": "#f8f6f6",
+                    "background-dark": "#211111",
+                },
+                fontFamily: {
+                    "display": ["Plus Jakarta Sans"],
+                    "cursive": ["Dancing Script"]
+                },
+                borderRadius: {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+                },
+            },
+        },
+    }
+</script>
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    @keyframes pulse-heart {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .heart-mask {
+        mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
+    }
+    .polaroid-tilt-1 { transform: rotate(-3deg); transition: all 0.3s ease; }
+    .polaroid-tilt-2 { transform: rotate(2deg); transition: all 0.3s ease; }
+    .polaroid-tilt-1:hover { transform: rotate(0deg) scale(1.05); }
+    .polaroid-tilt-2:hover { transform: rotate(0deg) scale(1.05); }
+    .floating-bg {
+        background-image: radial-gradient(circle, rgba(234, 42, 51, 0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+    }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-heart { animation: pulse-heart 1.5s ease-in-out infinite; }
+    .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { min-height: max(884px, 100dvh); }
+    
+    @keyframes confetti-fall {
+        0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #ea2a33;
+        animation: confetti-fall 3s linear infinite;
+        z-index: 9999;
+    }
+
+    @media (min-width: 1024px) {
+        .desktop-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .desktop-hero-split {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            gap: 4rem;
+            align-items: center;
+        }
+        .desktop-reasons-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+    }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white transition-colors duration-300">
+
+<!-- Fixed Heart Button - Always visible -->
+<button class="fixed top-4 right-4 z-[9999] flex items-center justify-center rounded-full h-12 w-12 bg-primary/10 dark:bg-primary/20 backdrop-blur-sm text-primary animate-pulse-heart shadow-lg hover:bg-primary/20 transition-all" onclick="createConfetti()" id="fixed-heart-btn">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">favorite</span>
+</button>
+
+<!-- Page 1: Home -->
+<div id="page-home" class="page active">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden floating-bg">
+        <!-- TopAppBar -->
+        <div class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between border-b border-primary/10">
+            <div class="text-primary flex size-12 shrink-0 items-center cursor-pointer" onclick="showPage('home')">
+                <span class="material-symbols-outlined">home</span>
+            </div>
+            <h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center font-cursive text-2xl lg:text-3xl" id="page-title">Feliz San Valentín</h2>
+            <div class="flex w-12"></div>
+        </div>
+
+        <div class="desktop-container px-6 lg:px-12">
+            <!-- Hero Section - Desktop Split Layout -->
+            <div class="py-8 lg:py-16">
+                <div class="desktop-hero-split">
+                    <!-- Left: Heart Image (usamos una de tus fotos) -->
+                    <div class="flex flex-col items-center lg:items-start animate-fade-in-up">
+                        <div class="relative w-64 h-64 lg:w-96 lg:h-96 @container">
+                            <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse-heart"></div>
+                            <div class="heart-mask w-full h-full bg-cover bg-center shadow-2xl relative z-10 border-4 border-primary/10 cursor-pointer hover:border-primary/30 transition-all" 
+                                 data-alt="Pareja romántica" 
+                                 style='background-image: url("images/IMG_20240808_122450.jpg");'
+                                 onclick="showPage('gallery')">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Title and Message -->
+                    <div class="flex flex-col justify-center animate-fade-in-up mt-8 lg:mt-0" style="animation-delay: 0.2s;">
+                        <h1 class="text-primary tracking-tight text-[36px] lg:text-[56px] font-bold leading-tight text-center lg:text-left pb-3 font-cursive" id="hero-title">
+                            Para mi niña hermosa
+                        </h1>
+                        <div class="max-w-md lg:max-w-full px-6 lg:px-0 py-4 bg-white/50 dark:bg-white/5 rounded-xl backdrop-blur-sm border border-primary/5">
+                            <p class="text-gray-700 dark:text-gray-300 text-lg lg:text-xl font-normal leading-relaxed text-center lg:text-left italic" id="hero-message">
+                                "Cada momento a tu lado se siente super corto. Eres mi corazón y mi media mitad. Cada risa compartida y cada recuerdo que construimos juntos hace que mi mundo sea más brillante solo con estar en él."
+                            </p>
+                            <p class="text-primary font-cursive text-2xl lg:text-3xl text-center lg:text-left mt-4" id="hero-signature">Con todo mi amor, bobita 😘😝.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our Memories Gallery -->
+            <section class="py-10 lg:py-16 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-[24px] lg:text-[32px] font-bold leading-tight tracking-tight" id="memories-title">Nuestros Recuerdos</h2>
+                    <span class="text-primary text-sm lg:text-base font-semibold cursor-pointer hover:underline" onclick="showPage('gallery')" id="view-all-btn">Ver todos</span>
+                </div>
+                
+                <!-- Mobile: Horizontal Scroll -->
+                <div class="flex lg:hidden overflow-x-auto gap-6 pb-4 no-scrollbar" id="memories-mobile-container">
+                    <!-- Memories will be loaded here -->
+                </div>
+
+                <!-- Desktop: Grid (solo 6) -->
+                <div class="hidden lg:grid grid-cols-3 gap-6" id="memories-desktop-container">
+                    <!-- Memories will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Reasons Why Section -->
+            <section class="py-8 pb-32 lg:pb-16 animate-fade-in-up" style="animation-delay: 0.6s;">
+                <h2 class="text-[24px] lg:text-[32px] font-bold leading-tight tracking-tight mb-6" id="reasons-title">Razones por las que te amo</h2>
+                
+                <!-- Mobile: Stack -->
+                <div class="space-y-4 lg:hidden" id="reasons-mobile-container">
+                    <!-- Reasons will be loaded here -->
+                </div>
+
+                <!-- Desktop: Grid -->
+                <div class="hidden lg:grid desktop-reasons-grid" id="reasons-desktop-container">
+                    <!-- Reasons will be loaded here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Floating CTA Button - Only Mobile -->
+        <div class="fixed lg:hidden bottom-8 left-1/2 -translate-x-1/2 w-full max-w-md px-6 z-50">
+            <button class="w-full bg-primary text-white py-4 rounded-full font-bold shadow-2xl flex items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-primary/90" onclick="showPage('add-memory')" id="add-memory-mobile-btn">
+                <span class="material-symbols-outlined">add_circle</span>
+                <span>Añadir nuestro próximo recuerdo</span>
+            </button>
+        </div>
+
+        <!-- Desktop CTA Button -->
+        <div class="hidden lg:block desktop-container px-12 pb-16">
+            <button class="w-full max-w-md mx-auto bg-primary text-white py-5 rounded-full font-bold shadow-2xl flex items-center justify-center gap-3 active:scale-95 transition-transform hover:bg-primary/90 text-lg" onclick="showPage('add-memory')" id="add-memory-desktop-btn">
+                <span class="material-symbols-outlined">add_circle</span>
+                <span>Añadir nuestro próximo recuerdo</span>
+            </button>
+        </div>
+
+        <!-- Subtle Background Decoration -->
+        <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+            <span class="material-symbols-outlined absolute top-1/4 left-10 text-primary/10 text-4xl lg:text-6xl animate-float" style="font-variation-settings: 'FILL' 1; animation-delay: 0s;">favorite</span>
+            <span class="material-symbols-outlined absolute top-1/2 right-12 text-primary/5 text-6xl lg:text-8xl animate-float" style="font-variation-settings: 'FILL' 1; animation-delay: 1s;">favorite</span>
+            <span class="material-symbols-outlined absolute bottom-1/3 left-1/4 text-primary/10 text-3xl lg:text-5xl animate-float" style="font-variation-settings: 'FILL' 1; animation-delay: 2s;">favorite</span>
+            <span class="material-symbols-outlined absolute top-1/3 right-1/4 text-primary/5 text-5xl lg:text-7xl animate-float" style="font-variation-settings: 'FILL' 1; animation-delay: 1.5s;">favorite</span>
+        </div>
+    </div>
+</div>
+
+<!-- Page 2: Full Gallery -->
+<div id="page-gallery" class="page">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden floating-bg">
+        <div class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between border-b border-primary/10">
+            <div class="text-primary flex size-12 shrink-0 items-center cursor-pointer" onclick="showPage('home')">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </div>
+            <h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center font-cursive text-2xl lg:text-3xl" id="gallery-page-title">Nuestros Hermosos Recuerdos</h2>
+            <div class="flex w-12"></div>
+        </div>
+
+        <div class="desktop-container px-6 lg:px-12 py-8 pb-32 lg:pb-16">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6" id="gallery-grid">
+                <!-- Gallery items will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page 3: Add Memory -->
+<div id="page-add-memory" class="page">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden floating-bg">
+        <div class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between border-b border-primary/10">
+            <div class="text-primary flex size-12 shrink-0 items-center cursor-pointer" onclick="showPage('home')">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </div>
+            <h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center font-cursive text-2xl lg:text-3xl" id="add-memory-page-title">Crear Nuevo Recuerdo</h2>
+            <div class="flex w-12"></div>
+        </div>
+
+        <div class="desktop-container px-6 lg:px-12 py-8 max-w-2xl mx-auto w-full">
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm lg:text-base font-semibold mb-2" id="label-memory-title">Título del recuerdo</label>
+                    <input type="text" id="memory-title" class="w-full px-4 py-3 lg:py-4 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 focus:border-primary focus:outline-none text-base lg:text-lg" placeholder="Ej: Nuestra aventura en la playa">
+                </div>
+                <div>
+                    <label class="block text-sm lg:text-base font-semibold mb-2" id="label-memory-date">Fecha</label>
+                    <input type="date" id="memory-date" class="w-full px-4 py-3 lg:py-4 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 focus:border-primary focus:outline-none text-base lg:text-lg">
+                </div>
+                <div>
+                    <label class="block text-sm lg:text-base font-semibold mb-2" id="label-memory-description">Descripción</label>
+                    <textarea id="memory-description" rows="4" class="w-full px-4 py-3 lg:py-4 rounded-lg bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 focus:border-primary focus:outline-none resize-none text-base lg:text-lg" placeholder="Cuéntame sobre este momento especial..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm lg:text-base font-semibold mb-2" id="label-upload-photo">Subir foto</label>
+                    <div class="w-full h-48 lg:h-64 rounded-lg bg-white dark:bg-white/5 border-2 border-dashed border-gray-300 dark:border-white/20 flex items-center justify-center cursor-pointer hover:border-primary transition-colors">
+                        <div class="text-center">
+                            <span class="material-symbols-outlined text-primary text-5xl lg:text-6xl">add_photo_alternate</span>
+                            <p class="mt-2 text-sm lg:text-base opacity-60" id="upload-photo-text">Haz clic para subir imagen</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full bg-primary text-white py-4 lg:py-5 rounded-full font-bold shadow-lg active:scale-95 transition-transform hover:bg-primary/90 text-base lg:text-lg" onclick="saveMemory()" id="save-memory-btn">
+                    <span class="flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span>Guardar nuestro recuerdo</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page 4: Love Letter -->
+<div id="page-love-letter" class="page">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden floating-bg">
+        <div class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between border-b border-primary/10">
+            <div class="text-primary flex size-12 shrink-0 items-center cursor-pointer" onclick="showPage('home')">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </div>
+            <h2 class="text-primary text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center font-cursive text-2xl lg:text-3xl" id="love-letter-page-title">Una carta para ti</h2>
+            <div class="flex w-12"></div>
+        </div>
+
+        <div class="desktop-container px-6 lg:px-12 py-8 lg:py-16 max-w-3xl mx-auto">
+            <div class="bg-white/50 dark:bg-white/5 p-8 lg:p-12 rounded-xl backdrop-blur-sm border border-primary/10 shadow-2xl">
+                <h3 class="font-cursive text-3xl lg:text-5xl text-primary text-center mb-6 lg:mb-8" id="love-letter-title">Mi amor,</h3>
+                <div class="space-y-4 lg:space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed text-base lg:text-lg" id="love-letter-content">
+                    <!-- Love letter paragraphs will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Memory Detail Modal -->
+<div id="memory-modal" class="fixed inset-0 bg-black/80 z-[100] hidden flex items-center justify-center p-4" onclick="closeMemoryDetail()">
+    <div class="bg-white dark:bg-background-dark max-w-lg lg:max-w-2xl w-full rounded-2xl overflow-hidden animate-fade-in-up" onclick="event.stopPropagation()">
+        <div class="relative h-64 lg:h-96 bg-cover bg-center" id="modal-image"></div>
+        <div class="p-6 lg:p-8">
+            <h3 class="font-cursive text-2xl lg:text-3xl text-primary mb-2" id="modal-title"></h3>
+            <p class="text-sm lg:text-base opacity-60 mb-4" id="modal-date"></p>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-base lg:text-lg" id="modal-description"></p>
+            <button class="w-full mt-6 lg:mt-8 bg-primary text-white py-3 lg:py-4 rounded-full font-bold text-base lg:text-lg" onclick="closeMemoryDetail()" id="modal-close-btn">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confetti Container -->
+<div id="confetti-container"></div>
+
+<script>
+// ==================== CONTENIDO QUEMADO (ESPAÑOL) ====================
+const content = {
+    hero: {
+        title: "Para mi niña hermosa",
+        message: "Cada momento a tu lado se siente super corto. Eres mi corazón y mi media mitad. Cada risa compartida y cada recuerdo que construimos juntos hace que mi mundo sea más brillante solo con estar en él.",
+        signature: "Con todo mi amor, bobita 😘."
+    },
+    sections: {
+        memories: { title: "Nuestros Recuerdos", viewAll: "Ver todos" },
+        reasons: { title: "Razones por las que te amo" }
+    },
+    // Lista completa de imágenes (todas las que están en la carpeta images/)
+    memories: [
+        { id: 0, date: "8 de agosto de 2024", image: "images/IMG_20240808_122450.jpg", description: "" },
+        { id: 1, date: "12 de agosto de 2024", image: "images/IMG_20240812_135540_688.jpg", description: "" },
+        { id: 2, date: "28 de septiembre de 2024", image: "images/IMG_20240928_181137.jpg", description: " " },
+        { id: 3, date: "5 de octubre de 2024", image: "images/IMG_20241005_193938.jpg", description: "" },
+        { id: 4, date: "11 de octubre de 2024", image: "images/IMG_20241011_235716.jpg", description: ''},
+        { id: 5, date: "11 de noviembre de 2024", image: "images/IMG_20241111_190434.jpg", description: ''},
+        { id: 6, date: "7 de diciembre de 2024", image: "images/IMG_20241207_203655.jpg", description: ''},
+        { id: 7, date: "11 de diciembre de 2024", image: "images/IMG_20241211_191540.jpg", description: ''},
+        { id: 8, date: "24 de diciembre de 2024", image: "images/IMG_20241224_222217.jpg", description: ''},
+        { id: 9, date: "14 de marzo de 2025", image: "images/IMG_20250314_192707.jpg", description: ''},
+        { id: 10, date: "3 de abril de 2025", image: "images/IMG_20250403_233642.jpg", description: ''},
+        { id: 11, date: "29 de junio de 2025", image: "images/IMG_20250629_173129.jpg", description: ''},
+        { id: 12, date: "11 de agosto de 2025", image: "images/IMG_20250811_003913.jpg", description: ''},
+        { id: 13, date: "11 de agosto de 2025", image: "images/IMG_20250811_003934.jpg", description: ''},
+        { id: 14, date: "15 de septiembre de 2025", image: "images/IMG_20250915_205715.jpg", description: ''},
+        { id: 15, date: "24 de septiembre de 2025", image: "images/IMG_20250924_190303.jpg", description: ''},
+        { id: 16, date: "23 de octubre de 2025", image: "images/IMG_20251023_184400.jpg", description: ''},
+        { id: 17, date: "1 de noviembre de 2025", image: "images/IMG_20251101_224854.jpg", description: ''},
+        { id: 18, date: "1 de noviembre de 2025", image: "images/IMG_20251101_225008.jpg", description: ''},
+        { id: 19, date: "28 de noviembre de 2025", image: "images/IMG_20251128_220007.jpg", description: ''},
+        { id: 20, date: "7 de diciembre de 2025", image: "images/IMG_20251207_214532.jpg", description: ''},
+        { id: 21, date: "5 de febrero de 2026", image: "images/IMG_20260205_200759.jpg", description: ''},
+        { id: 22, date: "8 de febrero de 2026", image: "images/IMG_20260208_102802.jpg", description: ''},
+        { id: 23, date: "21 de septiembre de 2024", image: "images/IMG-20240921-WA0032.jpeg", description: ''},
+        { id: 24, date: "1 de octubre de 2024", image: "images/IMG-20241001-WA0006.jpg", description: ''},
+        { id: 25, date: "3 de diciembre de 2024", image: "images/IMG-20241203-WA0037.jpeg", description: ''},
+        { id: 26, date: "15 de septiembre de 2025", image: "images/IMG-20250915-WA0002.jpg", description: ''},
+        { id: 27, date: "11 de diciembre de 2025", image: "images/IMG-20251211-WA0041.jpg", description: ''},
+        { id: 28, date: "11 de diciembre de 2025", image: "images/IMG-20251211-WA0066.jpg", description: ''},
+    ],
+    reasons: [
+        { id: 0, icon: "star", title: "Tu alma bondadosa", summary: "La forma en que tratas a todos con calidez.", detail: "Tienes una capacidad increíble para hacer que todos se sientan valorados. Tu compasión no tiene límites." },
+        { id: 1, icon: "auto_awesome", title: "Tu sonrisa radiante", summary: "Ilumina mis días más oscuros al instante.", detail: "Cuando sonríes, el mundo se detiene. Es mi notificación favorita." },
+        { id: 2, icon: "temp_preferences_custom", title: "Nuestros sueños compartidos", summary: "Construir un futuro contigo es mi meta.", detail: "Cada sueño que tengo te incluye. Juntos creamos una obra maestra de amor." },
+        { id: 3, icon: "emoji_emotions", title: "Tu risa contagiosa", summary: "Música para mis oídos, alegría para mi corazón.", detail: "Tu risa llena cada habitación de calidez. Es la banda sonora de nuestros momentos felices." }
+    ],
+    loveLetter: {
+        title: "Mi amor,",
+        paragraphs: [
+            "Desde el momento en que te conocí, supe que me quiero quedar a tu lado para siempre. Llegaste a mi vida y tu alegria y sonrisa alegran mis dias.",
+            "Cada día a tu lado es un regalo que nunca quiero dar por sentado. Me encanta todo de ti, y quiero seguir escuchando tus comentarios, tu canto y la persona tan alegre y linda que eres.",
+            "Quiero que sepas que no importa los desafíos que enfrentemos, no importa a dónde nos lleve la vida, mi amor por ti siempre estará ahí. Eres el amor de mi vida, de aqui hasta siempre.",
+            "Gracias por elegirme, por amarme y por hacer que cada día sea uno en el que vale la pena vivir."
+        ],
+        closing: "Por siempre y siempre tuyo,",
+        signature: "Tu amor"
+    },
+    buttons: {
+        addMemory: "Añadir nuestro próximo recuerdo",
+        saveMemory: "Guardar nuestro recuerdo",
+        close: "Cerrar"
+    },
+    pages: {
+        home: "Feliz San Valentín",
+        gallery: "Nuestros Hermosos Recuerdos",
+        addMemory: "Crear Nuevo Recuerdo",
+        loveLetter: "Una carta para ti"
+    },
+    forms: {
+        memoryTitle: { label: "Título del recuerdo", placeholder: "Ej: Nuestra aventura en la playa" },
+        memoryDate: { label: "Fecha" },
+        memoryDescription: { label: "Descripción", placeholder: "Cuéntame sobre este momento especial..." },
+        uploadPhoto: { label: "Subir foto", placeholder: "Haz clic para subir imagen" }
+    },
+    messages: {
+        memorySaved: "¡Recuerdo guardado! 💕\n\nTu hermoso recuerdo se ha añadido a nuestra colección.",
+        fillAllFields: "¡Por favor completa todos los campos para guardar este recuerdo tan especial! ❤️"
+    }
+};
+
+// ==================== FUNCIONES DE CARGA ====================
+function updatePageContent() {
+    // Hero
+    document.getElementById('hero-title').textContent = content.hero.title;
+    document.getElementById('hero-message').textContent = `"${content.hero.message}"`;
+    document.getElementById('hero-signature').textContent = content.hero.signature;
+
+    // Títulos de páginas
+    document.getElementById('page-title').textContent = content.pages.home;
+    document.getElementById('gallery-page-title').textContent = content.pages.gallery;
+    document.getElementById('add-memory-page-title').textContent = content.pages.addMemory;
+    document.getElementById('love-letter-page-title').textContent = content.pages.loveLetter;
+
+    // Títulos de secciones
+    document.getElementById('memories-title').textContent = content.sections.memories.title;
+    document.getElementById('view-all-btn').textContent = content.sections.memories.viewAll;
+    document.getElementById('reasons-title').textContent = content.sections.reasons.title;
+
+    // Formulario
+    document.getElementById('label-memory-title').textContent = content.forms.memoryTitle.label;
+    document.getElementById('memory-title').placeholder = content.forms.memoryTitle.placeholder;
+    document.getElementById('label-memory-date').textContent = content.forms.memoryDate.label;
+    document.getElementById('label-memory-description').textContent = content.forms.memoryDescription.label;
+    document.getElementById('memory-description').placeholder = content.forms.memoryDescription.placeholder;
+    document.getElementById('label-upload-photo').textContent = content.forms.uploadPhoto.label;
+    document.getElementById('upload-photo-text').textContent = content.forms.uploadPhoto.placeholder;
+
+    // Botones
+    document.querySelectorAll('#add-memory-mobile-btn span:last-child, #add-memory-desktop-btn span:last-child').forEach(btn => btn.textContent = content.buttons.addMemory);
+    document.querySelector('#save-memory-btn span:last-child').textContent = content.buttons.saveMemory;
+    document.getElementById('modal-close-btn').textContent = content.buttons.close;
+
+    // Cargar datos
+    loadMemories();
+    loadReasons();
+    loadLoveLetter();
+}
+
+function loadMemories() {
+    const mobileContainer = document.getElementById('memories-mobile-container');
+    const desktopContainer = document.getElementById('memories-desktop-container');
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    mobileContainer.innerHTML = '';
+    desktopContainer.innerHTML = '';
+    galleryGrid.innerHTML = '';
+
+    // Para la página principal solo mostramos los primeros 6 (featured)
+    const featuredMemories = content.memories.slice(0, 6);
+
+    // Home: mobile horizontal scroll (todos los featured)
+    featuredMemories.forEach((memory, index) => {
+        const mobileMemory = `
+            <div class="min-w-[200px] bg-white p-3 shadow-lg polaroid-tilt-${index % 2 === 0 ? '1' : '2'} border border-gray-100 dark:border-white/10 flex flex-col items-center cursor-pointer" onclick="openMemoryDetail(${memory.id})">
+                <div class="w-full h-40 bg-cover bg-center mb-4" style='background-image: url("${memory.image}");'></div>
+                <p class="font-cursive text-gray-800 text-lg">${memory.title}</p>
+            </div>
+        `;
+        mobileContainer.innerHTML += mobileMemory;
+    });
+
+    // Home: desktop grid (también featured)
+    featuredMemories.forEach((memory, index) => {
+        const desktopMemory = `
+            <div class="bg-white dark:bg-white/5 p-4 shadow-lg polaroid-tilt-${index % 2 === 0 ? '1' : '2'} border border-gray-100 dark:border-white/10 flex flex-col items-center cursor-pointer" onclick="openMemoryDetail(${memory.id})">
+                <div class="w-full h-56 bg-cover bg-center mb-4 rounded-lg" style='background-image: url("${memory.image}");'></div>
+                <p class="text-sm opacity-60 mt-1">${memory.date}</p>
+            </div>
+        `;
+        desktopContainer.innerHTML += desktopMemory;
+    });
+
+    // Galería completa (todos los recuerdos)
+    content.memories.forEach(memory => {
+        const galleryMemory = `
+            <div class="bg-white dark:bg-white/5 p-3 lg:p-4 rounded-lg shadow-lg cursor-pointer hover:scale-105 transition-transform" onclick="openMemoryDetail(${memory.id})">
+                <div class="w-full h-40 lg:h-56 bg-cover bg-center rounded-lg mb-2" style='background-image: url("${memory.image}");'></div>
+                <p class="text-xs text-center opacity-60">${memory.date}</p>
+            </div>
+        `;
+        galleryGrid.innerHTML += galleryMemory;
+    });
+
+    // Añadir botón "Añadir recuerdo" al final de la galería
+    const addMemoryCard = `
+        <div class="bg-white dark:bg-white/5 p-3 lg:p-4 rounded-lg shadow-lg cursor-pointer hover:scale-105 transition-transform flex items-center justify-center" onclick="showPage('add-memory')">
+            <div class="text-center">
+                <span class="material-symbols-outlined text-primary text-5xl lg:text-6xl">add_circle</span>
+                <p class="font-cursive mt-2 text-lg">Añadir recuerdo</p>
+            </div>
+        </div>
+    `;
+    galleryGrid.innerHTML += addMemoryCard;
+}
+
+function loadReasons() {
+    const mobileContainer = document.getElementById('reasons-mobile-container');
+    const desktopContainer = document.getElementById('reasons-desktop-container');
+
+    mobileContainer.innerHTML = '';
+    desktopContainer.innerHTML = '';
+
+    content.reasons.forEach((reason, index) => {
+        // Mobile
+        const mobileReason = `
+            <div class="reason-card ${index === 0 ? 'bg-primary/10 dark:bg-primary/20 border-primary/20' : 'bg-white dark:bg-white/5 border-gray-200 dark:border-white/10'} p-5 rounded-lg border flex items-center justify-between cursor-pointer hover:bg-primary/${index === 0 ? '20' : '10'} transition-all" onclick="toggleReason(this)">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full ${index === 0 ? 'bg-primary text-white' : 'bg-primary/20 text-primary'} flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px]">${reason.icon}</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">${reason.title}</h3>
+                        <p class="text-sm opacity-80 mt-1">${reason.summary}</p>
+                        <p class="reason-detail text-sm mt-2 hidden">${reason.detail}</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined ${index === 0 ? 'text-primary' : 'opacity-40'} reason-icon">expand_more</span>
+            </div>
+        `;
+        mobileContainer.innerHTML += mobileReason;
+
+        // Desktop
+        const desktopReason = `
+            <div class="reason-card ${index === 0 ? 'bg-primary/10 dark:bg-primary/20 border-primary/20' : 'bg-white dark:bg-white/5 border-gray-200 dark:border-white/10'} p-6 rounded-lg border cursor-pointer hover:bg-primary/${index === 0 ? '20' : '10'} transition-all" onclick="toggleReason(this)">
+                <div class="flex items-start gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-full ${index === 0 ? 'bg-primary text-white' : 'bg-primary/20 text-primary'} flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[24px]">${reason.icon}</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-xl mb-2">${reason.title}</h3>
+                        <p class="text-sm opacity-80">${reason.summary}</p>
+                    </div>
+                </div>
+                <p class="reason-detail text-sm mt-2">${reason.detail}</p>
+            </div>
+        `;
+        desktopContainer.innerHTML += desktopReason;
+    });
+}
+
+function loadLoveLetter() {
+    const letterContent = document.getElementById('love-letter-content');
+    document.getElementById('love-letter-title').textContent = content.loveLetter.title;
+
+    letterContent.innerHTML = '';
+    content.loveLetter.paragraphs.forEach(paragraph => {
+        letterContent.innerHTML += `<p>${paragraph}</p>`;
+    });
+
+    letterContent.innerHTML += `
+        <p class="font-cursive text-2xl lg:text-4xl text-primary text-center mt-8 lg:mt-12">
+            ${content.loveLetter.closing}<br>${content.loveLetter.signature}
+        </p>
+    `;
+}
+
+// ==================== FUNCIONES DE INTERACCIÓN ====================
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    document.getElementById('page-' + pageId).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function toggleReason(element) {
+    if (window.innerWidth >= 1024) return; // desktop siempre expandido
+    const detail = element.querySelector('.reason-detail');
+    const icon = element.querySelector('.reason-icon');
+    if (detail && detail.classList.contains('hidden')) {
+        detail.classList.remove('hidden');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+    } else if (detail) {
+        detail.classList.add('hidden');
+        if (icon) icon.style.transform = 'rotate(0deg)';
+    }
+}
+
+function openMemoryDetail(index) {
+    const memory = content.memories.find(m => m.id === index);
+    document.getElementById('modal-image').style.backgroundImage = `url('${memory.image}')`;
+    document.getElementById('modal-title').textContent = memory.title;
+    document.getElementById('modal-date').textContent = memory.date;
+    document.getElementById('modal-description').textContent = memory.description;
+    document.getElementById('memory-modal').classList.remove('hidden');
+    document.getElementById('memory-modal').classList.add('flex');
+}
+
+function closeMemoryDetail() {
+    document.getElementById('memory-modal').classList.add('hidden');
+    document.getElementById('memory-modal').classList.remove('flex');
+}
+
+function saveMemory() {
+    const title = document.getElementById('memory-title').value;
+    const date = document.getElementById('memory-date').value;
+    const description = document.getElementById('memory-description').value;
+    
+    if (title && date && description) {
+        createConfetti();
+        setTimeout(() => {
+            alert(content.messages.memorySaved);
+            showPage('home');
+        }, 500);
+    } else {
+        alert(content.messages.fillAllFields);
+    }
+}
+
+function createConfetti() {
+    const container = document.getElementById('confetti-container');
+    const colors = ['#ea2a33', '#ff69b4', '#ff1493', '#ffc0cb'];
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        container.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+
+// Inicializar cuando carga la página
+document.addEventListener('DOMContentLoaded', () => {
+    updatePageContent();
+
+    // Long press en el corazón fijo para ir a la carta de amor
+    let pressTimer;
+    const heartBtn = document.getElementById('fixed-heart-btn');
+    heartBtn.addEventListener('mousedown', () => {
+        pressTimer = setTimeout(() => showPage('love-letter'), 1000);
+    });
+    heartBtn.addEventListener('mouseup', () => clearTimeout(pressTimer));
+    heartBtn.addEventListener('mouseleave', () => clearTimeout(pressTimer));
+    heartBtn.addEventListener('touchstart', () => {
+        pressTimer = setTimeout(() => showPage('love-letter'), 1000);
+    });
+    heartBtn.addEventListener('touchend', () => clearTimeout(pressTimer));
+    heartBtn.addEventListener('touchcancel', () => clearTimeout(pressTimer));
+});
+</script>
+
+</body>
+</html>

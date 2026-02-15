@@ -1,0 +1,112 @@
+{
+  "hero": {
+    "title": "To My Forever Girl",
+    "message": "Every moment with you feels like a beautiful dream. You are my heart, my soul, and my best friend. I cherish every laugh we share and every memory we build together. You make my world infinitely brighter just by being in it.",
+    "signature": "With all my love, Always."
+  },
+  "sections": {
+    "memories": {
+      "title": "Our Memories",
+      "viewAll": "View All"
+    },
+    "reasons": {
+      "title": "Reasons I Love You"
+    }
+  },
+  "memories": [
+    {
+      "id": 0,
+      "title": "Our First Date",
+      "date": "March 14, 2023",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBuIlX9TB1AZQDJXNaRiYvgXWNl-2rzXl4SrAj-ak_P1jGnKWR32rttUHa_R1yd6-fMMyHdv71Fv55kWRAMMrwXiudGVpuKdc4-aM-JPGdcEGxHgpfMLj7ZzRYm6Yf9_tdtboH1LSd47IeyIHhNT92s4XnaCjF9yMjhk8g9L56QWR9YFu5U65DfUwt8qCZaXSlyyWImq1aRhEJao3fYauOudY3i-RaqeT5w5fVapYzaqf5v5me5ZMmCfTSnJwuIZtQijrzwOl0h-zM",
+      "description": "I still remember the butterflies in my stomach when I saw you walking towards me. That day marked the beginning of the most beautiful chapter of my life. We talked for hours, laughed until our cheeks hurt, and I knew right then that you were someone special."
+    },
+    {
+      "id": 1,
+      "title": "The Sunset Kiss",
+      "date": "June 21, 2023",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCCOYh7se8HwM69647B8LiuZB0Ziak7pmAzBy0psEHbNYaHC6VawuV7g1MoC7Yn867hev7DyBmh_WhK86gTQmMbXwNEfrIpdjVrDBdwFVjwliFfHV6UDlFYtSXy2fOZsPF3WlGDhri6tpgfcYYvKByUTveREx5JTKDRPAJeEXz2gR7_57RIemKmlvasNLTEsFw_SlNMazDzJiP2iHGmOLDbvaMvNuxRFcPv8mXh3Q6T6HOaQLEm4WaXyfV14kcW5DS54Na_WOti31E",
+      "description": "As the sun painted the sky in shades of orange and pink, we shared our first kiss. Time stood still in that perfect moment. The world faded away, and all that existed was you, me, and the promise of forever in that gentle embrace."
+    },
+    {
+      "id": 2,
+      "title": "Cozy Mornings",
+      "date": "Every Day",
+      "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCEt5Qs3TJwBn1CT-UFvEwJTvbTZzvEstc2lysprV1-D1CBEYduez5wp8RYqFq_TJA20SXNCgE-L7ww4HAXCmL831nlayDfjiNwX59705-kZT1h1d7Ze8Wj00JbZl9P30c6V41uQi0jiPOne5m26hYDPibfFNLou0JMcpX9lk65UcusOMBxPRPUDqygGVMXHqwmItMzTmEGSNzAte3q5N7iitM_61z9zSxgoQuJWMEJSJHeTu4OfEjo8_qJmGltCYsCelHeu8c83FI",
+      "description": "There's nothing quite like waking up next to you, coffee in hand, and the promise of a new day together. These simple moments are what make life extraordinary. Your sleepy smile in the morning light is my favorite way to start each day."
+    }
+  ],
+  "reasons": [
+    {
+      "id": 0,
+      "icon": "star",
+      "title": "Your Kind Soul",
+      "summary": "The way you treat everyone with warmth.",
+      "detail": "You have this incredible ability to make everyone around you feel valued and loved. Your compassion knows no bounds, and it's one of the things I admire most about you."
+    },
+    {
+      "id": 1,
+      "icon": "auto_awesome",
+      "title": "Your Radiant Smile",
+      "summary": "It lights up my darkest days instantly.",
+      "detail": "When you smile, the whole world stops and stares for a while. Your smile is my favorite notification, and it brings me instant happiness no matter what I'm going through."
+    },
+    {
+      "id": 2,
+      "icon": "temp_preferences_custom",
+      "title": "Our Shared Dreams",
+      "summary": "Building a future with you is my goal.",
+      "detail": "Every dream I have for the future includes you. Together, we're not just building a life – we're creating a masterpiece filled with love, laughter, and endless adventures."
+    },
+    {
+      "id": 3,
+      "icon": "emoji_emotions",
+      "title": "Your Infectious Laugh",
+      "summary": "Music to my ears, joy to my heart.",
+      "detail": "Your laughter is contagious and fills every room with warmth. It's the soundtrack of our happiest moments together."
+    }
+  ],
+  "loveLetter": {
+    "title": "My Dearest Love,",
+    "paragraphs": [
+      "From the moment I met you, I knew my life would never be the same. You walked into my world and brought with you a light so bright that it chased away every shadow.",
+      "Every day with you is a gift I never want to take for granted. Your laughter is my favorite sound, your smile my greatest treasure, and your love the most precious thing I've ever known.",
+      "I want you to know that no matter what challenges we face, no matter where life takes us, my love for you will remain constant and true. You are my partner, my best friend, and my soulmate.",
+      "Thank you for choosing me, for loving me, and for making every single day an adventure worth living."
+    ],
+    "closing": "Forever and always yours,",
+    "signature": "Your Love"
+  },
+  "buttons": {
+    "addMemory": "Add Our Next Memory",
+    "saveMemory": "Save Our Memory",
+    "close": "Close"
+  },
+  "pages": {
+    "home": "Happy Valentine's Day",
+    "gallery": "Our Beautiful Memories",
+    "addMemory": "Create New Memory",
+    "loveLetter": "A Letter For You"
+  },
+  "forms": {
+    "memoryTitle": {
+      "label": "Memory Title",
+      "placeholder": "e.g., Our Beach Adventure"
+    },
+    "memoryDate": {
+      "label": "Date"
+    },
+    "memoryDescription": {
+      "label": "Description",
+      "placeholder": "Tell me about this special moment..."
+    },
+    "uploadPhoto": {
+      "label": "Upload Photo",
+      "placeholder": "Click to upload image"
+    }
+  },
+  "messages": {
+    "memorySaved": "Memory saved! 💕\n\nYour beautiful memory has been added to our collection.",
+    "fillAllFields": "Please fill in all fields to save this precious memory! ❤️"
+  }
+}
